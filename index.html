@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كيف أكتب وضعية إدماجية؟</title>
+<style>
+:root{--bg:#14233b;--bg2:#1f3a5f;--card:#fff7e6;--tx:#2b2118;--pr:#e39a3b;--ac:#4cc3b0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg));color:#fff;font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.8;overflow-x:hidden}
+.w{max-width:680px;margin:0 auto;padding:12px;display:flex;flex-direction:column;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;opacity:.9}
+.bar{height:8px;background:#ffffff30;border-radius:6px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--ac));transition:width .5s}
+.stage{perspective:1100px;flex:1}
+.scene{background:var(--card);color:var(--tx);border-radius:22px;padding:18px;box-shadow:0 20px 40px #0008;transform-origin:center;animation:in .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:rotateY(-70deg) translateZ(-120px)}}
+h2{margin:0 0 8px;color:#a4560f;font-size:1.25rem}
+.cube{width:70px;height:70px;margin:6px auto 14px;position:relative;transform-style:preserve-3d;animation:rot 8s linear infinite}
+.cube div{position:absolute;width:70px;height:70px;border:2px solid #fff8;display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:#e39a3bcc}
+.cube div:nth-child(1){transform:translateZ(35px)}.cube div:nth-child(2){transform:rotateY(180deg) translateZ(35px)}.cube div:nth-child(3){transform:rotateY(90deg) translateZ(35px)}.cube div:nth-child(4){transform:rotateY(-90deg) translateZ(35px)}.cube div:nth-child(5){transform:rotateX(90deg) translateZ(35px)}.cube div:nth-child(6){transform:rotateX(-90deg) translateZ(35px)}
+@keyframes rot{to{transform:rotateX(360deg) rotateY(360deg)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fl{height:104px;perspective:600px;cursor:pointer}
+.fl>div{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fl.on>div{transform:rotateY(180deg)}
+.fl span{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.9rem}
+.fl .f{background:linear-gradient(135deg,#e39a3b,#b4651e);color:#fff;font-weight:bold;font-size:1.1rem}
+.fl .b{background:#d9f3ee;transform:rotateY(180deg);border:2px solid var(--ac)}
+.step{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px;border-radius:14px;background:#fff;border:2px solid #ecd9b8;animation:in .6s backwards}
+.step:nth-child(3){animation-delay:.25s}.step:nth-child(4){animation-delay:.5s}.step:nth-child(5){animation-delay:.75s}
+.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.ex{background:#eaf7ee;border-right:5px solid #2e9a4a;border-radius:10px;padding:10px;margin:8px 0}
+.q{background:#fdeeee;border-right:5px solid #d23b3b;border-radius:10px;padding:10px;margin:8px 0}
+.hl{background:#ffe08a;border-radius:5px;padding:0 4px}
+.ctl{display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 18px;font-weight:bold;background:var(--pr);color:#fff}
+button.g{background:#ffffff25}
+.sm{font-size:.85rem;opacity:.8}
+.paper{background:#fffdf5;border:2px solid #ecd9b8;border-radius:12px;padding:10px 12px;background-image:repeating-linear-gradient(transparent,transparent 31px,#cfe0f0 32px);line-height:32px}
+.pp{margin:0 0 32px;text-indent:1.6em;font-size:.95rem}.pp:last-child{margin-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px;border-radius:12px;background:#fff;border:2px solid #ecd9b8;cursor:pointer;transition:.2s}
+.bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--pr);display:flex;align-items:center;justify-content:center;margin-top:3px}
+.chk.on{background:#eaf7ee;border-color:#2e9a4a}.chk.on .bx{background:#2e9a4a;border-color:#2e9a4a}.chk.on .bx:after{content:"✓";color:#fff;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><span>🎬 درس مصوّر ثلاثي الأبعاد</span><span id="cnt"></span></div>
+<div class="bar"><i id="p"></i></div>
+<div class="stage"><div class="scene" id="sc"></div></div>
+<div class="ctl"><button class="g" id="pv">➡ السابق</button><button id="pl">▶ تشغيل تلقائي</button><button class="g" id="vo">🔊 صوت</button><button class="g" id="nx">التالي ⬅</button></div>
+<div class="sm" style="text-align:center">اضغط على البطاقات لتقلبها</div>
+</div>
+<script>
+const F=(a,b)=>`<div class="fl" onclick="this.classList.toggle('on')"><div><span class="f">${a}</span><span class="b">${b}</span></div></div>`;
+const P=(c,l,t)=>`<div class="pp"><b style="color:${c}">${l}</b> ${t}</div>`;
+const S=[
+{say:"مرحباً بك. سنتعلم معاً كيف نكتب وضعية إدماجية ناجحة، خطوة بخطوة: مقدمة، عرض، ثم خاتمة.",
+h:`<div class="cube"><div>📝</div><div>🏺</div><div>🌍</div><div>🧭</div><div>📚</div><div>✍️</div></div><h2 style="text-align:center">كيف أكتب وضعية إدماجية؟</h2><p style="text-align:center">فقرة منظمة من ثلاثة أجزاء، تعتمد على السندات ومكتسباتي القبلية. هيّا نبدأ في 14 مشهداً.</p>`},
+{say:"المشهد الأول. قبل الكتابة، نقرأ السياق والسندات جيداً، ونضع خطاً تحت الكلمات المفتاحية، أي الكلمات التي رأيناها في الدرس.",
+h:`<h2>👀 قبل البدء</h2><div class="step"><div class="n">1</div><div>أقرأ <b>السياق</b> والسندات جيداً.</div></div><div class="step"><div class="n">2</div><div>أضع <b>خطاً</b> تحت <b>الكلمات المفتاحية</b>: أي الكلمات التي رأيناها في الدرس.</div></div><div class="q"><b>السند 1:</b> «... سنة <span class="hl">3200 ق.م</span> بمرحلة ما قبل التاريخ، وقد عاش فيها الإنسان معتمداً على <span class="hl">الصيد والالتقاط</span>، وسكن <span class="hl">الكهوف</span> والمغارات.»<br><b>السند 2:</b> «يقوم علماء الآثار بـ<span class="hl">التنقيب</span> واستخراج <span class="hl">المخلفات المادية</span>، ثم تحديد عمرها بـ<span class="hl">الكربون 14</span>...»</div>`},
+{say:"المشهد الثاني. تتكون الوضعية الإدماجية من ثلاثة أجزاء. اقلب البطاقات لتعرف ماذا تكتب في كل جزء.",
+h:`<h2>🏗️ هيكل الوضعية الإدماجية</h2><div class="grid" style="grid-template-columns:1fr">${F("1. المقدمة","فكرة عامة + إشكالية (سؤال) — 3 أسطر على الأكثر")}${F("2. العرض (صلب الموضوع)","الإجابة عن المطلوب بالترتيب الزمني، وهو أكبر جزء")}${F("3. الخاتمة","استنتاج وإجابة مباشرة عن الإشكالية")}</div>`},
+{say:"المشهد الثالث. المقدمة: فكرة عامة عن الموضوع، دون تفاصيل ودون تواريخ، ثم إشكالية على شكل سؤال نأخذه من المطلوب.",
+h:`<h2>1️⃣ المقدمة</h2><div class="step"><div class="n">✓</div><div><b>فكرة عامة</b> عن الموضوع، دون الدخول في أي تفاصيل ودون تواريخ.</div></div><div class="step"><div class="n">✓</div><div><b>إشكالية (سؤال)</b> نأخذها من المطلوب.</div></div><div class="step"><div class="n">✓</div><div>عدد الأسطر: <b>لا يتجاوز 3</b>.</div></div><div class="ex">تُعدّ دراسة مرحلة ما قبل التاريخ من أصعب المراحل التي واجهت المؤرخين لغياب الوثائق المكتوبة. <b>فكيف تمكّن العلماء من كشف أسرارها؟</b></div>`},
+{say:"المشهد الرابع. العرض هو صلب الموضوع. نجيب فيه عن المطلوب مع احترام الترتيب الزمني، ونضيف التواريخ والشخصيات والاقتباسات من السندات والأمثلة.",
+h:`<h2>2️⃣ العرض (صلب الموضوع)</h2><div class="step"><div class="n">1</div><div>أجيب عن <b>المطلوب</b> (السؤال) من الكراس.</div></div><div class="step"><div class="n">2</div><div>أحترم <b>الترتيب الزمني</b>.</div></div><div class="step"><div class="n">3</div><div>أضيف <b>تواريخ</b> و<b>شخصيات</b>، وأستعمل ما يفيد من <b>السندات</b> (اقتباس) و<b>أمثلة</b>.</div></div><div class="step"><div class="n">4</div><div><b>في الجغرافيا والمدنية:</b> أضيف حلولاً لمشاكل أو اقتراحات.</div></div><div class="ex">هذا الجزء <b>أكبر عدد من الأسطر</b> في الفقرة.</div>`},
+{say:"المشهد الخامس. الخاتمة: استنتاج وإجابة مباشرة عن الإشكالية، نبدؤها بعبارة في الختام أو في الأخير.",
+h:`<h2>3️⃣ الخاتمة</h2><div class="step"><div class="n">✓</div><div><b>استنتاج</b> وإجابة مباشرة عن الإشكالية.</div></div><div class="step"><div class="n">✓</div><div>أبدؤها بـ: <span class="hl">في الختام</span> / <span class="hl">في الأخير</span> ...</div></div><div class="ex">وفي الأخير، تبقى الآثار شاهداً حياً على تاريخ البشرية، مما يوجب علينا حمايتها والمحافظة عليها في المتاحف.</div>`},
+{say:"المشهد السادس. حتى تكون ورقتك منظمة، احترم عدد الأسطر، واكتب بخط واضح، واترك بياضاً صغيراً قبل كل فقرة، وسطراً فارغاً بين المقدمة والعرض والخاتمة.",
+h:`<h2>🧾 تنظيم الورقة</h2><div class="step"><div class="n">1</div><div>أحترم <b>عدد الأسطر</b> المطلوب.</div></div><div class="step"><div class="n">2</div><div>أكتب بـ<b>خط واضح</b>.</div></div><div class="step"><div class="n">3</div><div>أترك <b>بياضاً صغيراً</b> قبل بداية كل فقرة.</div></div><div class="step"><div class="n">4</div><div>أترك <b>سطراً فارغاً</b> بين المقدمة والعرض والخاتمة.</div></div>`},
+{say:"المشهد السابع. المثال الأول، للسنة الأولى متوسط في التاريخ. اقرأ السياق والسندات والتعليمة.",
+h:`<h2>📖 مثال 1 — السنة الأولى متوسط (تاريخ)</h2><div class="q"><b>السياق:</b> أثناء زيارتكم للمتحف الوطني بالجزائر، لفت انتباه زميلك وجود أدوات حجرية وعظام حيوانات منقرضة ورسومات صخرية تعود لآلاف السنين، فاستغرب قائلاً: «كيف استطاع العلماء معرفة حياة الإنسان القديم رغم عدم وجود كتب أو أوراق في ذلك الوقت؟». فقررت أن تشرح له ذلك.</div><div class="ex"><b>السند 1:</b> «تُسمى الفترة الممتدة من ظهور الإنسان إلى غاية اختراع الكتابة سنة 3200 ق.م بمرحلة ما قبل التاريخ، وقد عاش فيها الإنسان معتمداً على الصيد والالتقاط، وسكن الكهوف والمغارات.»<br><b>السند 2:</b> «يقوم علماء الآثار بالتنقيب في المواقع الأثرية واستخراج المخلفات المادية، ثم تحديد عمرها باستعمال تقنيات علمية كالكربون 14 المشع لمعرفة نمط عيش الإنسان القديم.»</div><div class="step"><div class="n">📝</div><div><b>التعليمة:</b> اعتماداً على السندين ومكتسباتك القبلية، اكتب فقرة من 6 إلى 8 أسطر تجيب فيها عن تساؤل زميلك، مبيّناً أهمية الآثار في دراسة مرحلة ما قبل التاريخ وأبرز خصائص حياة الإنسان في تلك المرحلة.</div></div>`},
+{say:"المشهد الثامن. قبل الحل: نفكك التعليمة، ونستخرج الكلمات المفتاحية من السندات دون نسخها حرفياً.",
+h:`<h2>🧠 قبل الحل — المثال 1</h2><div class="step"><div class="n">1</div><div><b>تفكيك التعليمة:</b> أسطّر المطلوب بقلم الرصاص، وأجد أمرين فقط:<br>• <b>المطلب الأول:</b> أهمية الآثار في دراسة ما قبل التاريخ.<br>• <b>المطلب الثاني:</b> خصائص حياة الإنسان القديم.</div></div><div class="step"><div class="n">2</div><div><b>استغلال السندات (الكنز المخفي):</b> لا أنسخ السند حرفياً، بل آخذ كلماته المفتاحية:<br>• السند 1: <span class="hl">3200 ق.م</span>، <span class="hl">الصيد والالتقاط</span>، <span class="hl">سكن الكهوف</span>.<br>• السند 2: <span class="hl">التنقيب</span>، <span class="hl">المخلفات المادية</span>، <span class="hl">الكربون 14</span>.</div></div><div class="step"><div class="n">3</div><div><b>بناء الفقرة:</b> مقدمة + عرض + خاتمة.</div></div>`},
+{say:"المشهد التاسع. الحل النموذجي للمثال الأول: مقدمة، عرض، ثم خاتمة.",
+h:`<h2>✅ الحل — المثال 1</h2><div class="paper">${P("#2e9a4a","المقدمة:","تُعدّ دراسة مرحلة ما قبل التاريخ من أصعب المراحل التي واجهت المؤرخين لغياب الوثائق المكتوبة، فكيف تمكّن العلماء من كشف أسرارها؟")}${P("#a4560f","العرض:","اعتمد علماء الآثار في دراسة هذه الفترة التي سبقت اختراع الكتابة سنة 3200 ق.م على الآثار والمخلفات المادية التي تركها الإنسان، كالأدوات الحجرية والعظام والرسوم الصخرية، حيث يقومون بالتنقيب عنها وتحديد عمرها بدقة باستعمال تقنيات حديثة مثل الكربون 14 المشع. ومن خلال هذه الآثار، توصل العلماء إلى أن إنسان ما قبل التاريخ عاش حياة بسيطة ومتنقلة، إذ سكن الكهوف والمغارات واعتمد في غذائه على الصيد والالتقاط، قبل أن يكتشف النار والزراعة ويستقر.")}${P("#3a74b8","الخاتمة:","وفي الأخير، تبقى الآثار شاهداً حياً على تاريخ البشرية، مما يوجب علينا حمايتها والمحافظة عليها في المتاحف.")}</div>`},
+{say:"المشهد العاشر. المثال الثاني، للسنة الثانية متوسط في الجغرافيا. اقرأ السياق والسندات والتعليمة.",
+h:`<h2>🌏 مثال 2 — السنة الثانية متوسط (جغرافيا)</h2><div class="q"><b>السياق:</b> خلال متابعتكما لشريط وثائقي حول قارة آسيا، اندهش أخوك من تعرض دول شرق وجنوب شرق القارة لفيضانات مدمرة في فصل الصيف، فتساءل عن سبب هذه الظاهرة الطبيعية العنيفة رغم أن المنطقة تتميز بنشاط زراعي كثيف. فقررت أن تشرح له خصائص القارة المناخية وتأثيرها.</div><div class="ex"><b>السند 1:</b> «تتميّز قارة آسيا بتنوع تضاريسها وامتدادها الفلكي الواسع من الدائرة القطبية شمالاً إلى خط الاستواء جنوباً، مما أدى إلى تعدد أقاليمها المناخية، وأبرزها المناخ الموسمي في الجنوب والشرق.»<br><b>السند 2:</b> «تهبّ الرياح الموسمية الصيفية الممطرة من المحيط الهندي والهادي نحو اليابسة، فتصطدم بسلاسل جبال الهيمالايا الشاهقة، مسببة تساقط أمطار طوفانية تؤدي أحياناً إلى فيضانات جارفة.»</div><div class="step"><div class="n">📝</div><div><b>التعليمة:</b> اعتماداً على السندين ومكتسباتك القبلية، اكتب فقرة من 8 إلى 10 أسطر تبرز فيها أسباب التنوع المناخي في قارة آسيا، وتفسّر ظاهرة الفيضانات في الإقليم الموسمي مع ذكر أثرها الإيجابي والسلبي على السكان.</div></div>`},
+{say:"المشهد الحادي عشر. في السنة الثانية، نقسم التعليمة إلى ثلاثة أسئلة فرعية، ونربط بين السبب والنتيجة.",
+h:`<h2>🧠 قبل الحل — المثال 2</h2><div class="step"><div class="n">1</div><div><b>تفكيك التعليمة إلى 3 أسئلة فرعية:</b><br>• <b>س1:</b> لماذا تتنوع الأقاليم المناخية في آسيا؟ (الامتداد الفلكي + التضاريس).<br>• <b>س2:</b> لماذا تحدث الفيضانات في الإقليم الموسمي؟ (الرياح الموسمية الرطبة + حاجز جبال الهيمالايا).<br>• <b>س3:</b> ما أثر هذه الأمطار على السكان؟ (إيجابي: زراعة الأرز / سلبي: خسائر بشرية ومادية).</div></div><div class="step"><div class="n">2</div><div><b>المفاتيح:</b><br>• السند 1 ← إجابة س1: <span class="hl">الامتداد الفلكي الواسع</span> + <span class="hl">تنوع التضاريس</span>.<br>• السند 2 ← إجابة س2: <span class="hl">اصطدام الرياح الموسمية بجبال الهيمالايا</span>.<br>• المكتسبات القبلية ← إجابة س3: <span class="hl">وفرة المياه لزراعة الأرز</span> + <span class="hl">تدمير المحاصيل والقرى</span>.</div></div>`},
+{say:"المشهد الثاني عشر. الحل النموذجي للمثال الثاني، وفيه حلول واقتراحات في الخاتمة لأنها مادة الجغرافيا.",
+h:`<h2>✅ الحل — المثال 2</h2><div class="paper">${P("#2e9a4a","المقدمة:","تُعدّ قارة آسيا أكبر قارات العالم مساحة وأكثرها تبايناً من حيث المظاهر الطبيعية والمناخية، فما أسباب هذا التنوع؟ وكيف نفسر حدوث الفيضانات في نطاقها الموسمي؟")}${P("#a4560f","العرض:","يعود التنوع المناخي الكبير في قارة آسيا إلى امتدادها الفلكي الواسع من المنطقة القطبية شمالاً إلى المنطقة الاستوائية جنوباً، إضافة إلى تنوع تضاريسها ووجود سلاسل جبلية شاهقة مثل جبال الهيمالايا. ويُعدّ المناخ الموسمي في جنوب وشرق القارة من أبرز أقاليمها، حيث يشهد صيفاً فيضانات عنيفة نتيجة هبوب الرياح الموسمية الصيفية المحمّلة ببخار الماء من المحيطين الهندي والهادي، واصطدامها بمرتفعات الهيمالايا مما يسبب أمطاراً طوفانية. ورغم أن هذه الأمطار توفّر المياه اللازمة لنجاح زراعة الأرز التي يعتمد عليها السكان كغذاء رئيسي، إلا أنها تتسبب في خسائر بشرية ومادية جسيمة وتدمير للأراضي الزراعية.")}${P("#3a74b8","الخاتمة:","وختاماً، يفرض هذا الواقع الطبيعي على دول آسيا الموسمية الاستثمار في بناء السدود والتشجير للتقليل من أخطار الفيضانات والاستفادة من مياهها.")}</div>`},
+{say:"المشهد الأخير. قبل تسليم ورقتك، تحقق من هذه النقاط. اضغط على كل نقطة لتضع عليها علامة.",
+h:`<h2>✅ قائمة التحقق قبل التسليم</h2>${["قرأت السياق والسندات ووضعت خطاً تحت الكلمات المفتاحية","مقدمتي: فكرة عامة دون تواريخ + إشكالية في 3 أسطر على الأكثر","عرضي يجيب عن المطلوب بترتيب زمني مع تواريخ وشخصيات وأمثلة واقتباس من السندات","أضفت حلولاً أو اقتراحات (في الجغرافيا والمدنية)","خاتمتي تبدأ بـ «في الختام» وتجيب مباشرة عن الإشكالية","احترمت عدد الأسطر وخطي واضح وتركت بياضاً وسطراً فارغاً بين الفقرات"].map(t=>`<div class="chk" onclick="this.classList.toggle('on')"><span class="bx"></span><div>${t}</div></div>`).join("")}`}
+];
+
+let i=0,auto=null,voice=false;
+const sc=document.getElementById("sc");
+function show(){
+  sc.style.animation="none";sc.offsetHeight;sc.style.animation="";
+  sc.innerHTML=S[i].h;
+  document.getElementById("cnt").textContent=(i+1)+" / "+S.length;
+  document.getElementById("p").style.width=((i+1)/S.length*100)+"%";
+  if(voice&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S[i].say);u.lang="ar-SA";speechSynthesis.speak(u)}
+  window.scrollTo(0,0);
+}
+const go=d=>{i=Math.max(0,Math.min(S.length-1,i+d));show()};
+document.getElementById("nx").onclick=()=>go(1);
+document.getElementById("pv").onclick=()=>go(-1);
+document.getElementById("vo").onclick=e=>{voice=!voice;e.target.textContent=voice?"🔇 إيقاف الصوت":"🔊 صوت";voice?show():window.speechSynthesis&&speechSynthesis.cancel()};
+document.getElementById("pl").onclick=e=>{
+  if(auto){clearInterval(auto);auto=null;e.target.textContent="▶ تشغيل تلقائي";return}
+  e.target.textContent="⏸ إيقاف";
+  auto=setInterval(()=>{if(i<S.length-1)go(1);else{clearInterval(auto);auto=null;e.target.textContent="▶ تشغيل تلقائي"}},9000);
+};
+show();
+</script>
+</body>
+</html>
